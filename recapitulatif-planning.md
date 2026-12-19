@@ -2,27 +2,29 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
-> **Mise à jour du 19 déc. 2026 : collectivités territoriales (80 pages au lieu de 44)**. Le cours compte une 2e partie (p. 45-80) pas encore reçue. Pour la lire dès décembre, deux créneaux sont échangés avec la santé (dont l'oral n'est que le 18 janv.). Les heures des autres matières ne bougent pas et le total reste de 148 h : collectivités passe de 22 h à 23 h, la méthodo de 8 h à 7 h. Le .ics n'est pas modifié : la référence est ce document et l'appli.
+> **Mise à jour du 19 déc. 2026 (fin de matinée) : collectivités territoriales, 80 pages, rapprochées du partiel du 12 janv.** Fabien s'est arrêté à la p. 7 le 19 déc. (malade). L'échange avec la santé fait plus tôt dans la matinée est annulé : la santé retrouve ses séances des 23 et 27 déc., et la 2e partie de collectivités est lue du 9 au 11 janv., juste avant l'examen. Total inchangé (148 h) : collectivités 23 h, méthodo 7 h. Le .ics n'est pas modifié : la référence est ce document et l'appli.
 >
 > **Collectivités** (jamais plus de 14 pages par jour) :
 >
 > | Séance | Programme | Pages |
 > |---|---|---|
-> | sam. 19 déc., 9h-12h | intro + acte 1 jusqu'à la clause générale de compétence (inchangé) | p. 1-13 (13 p.) |
-> | mar. 22 déc., 9h-12h | libre administration, transferts, contrôle de légalité (inchangé) | p. 13-24 (12 p.) |
-> | mer. 23 déc., 14h-17h (avant : santé) | acte 2 : de la révision de 2003 à l'expérimentation | p. 24-37 (14 p.) |
-> | sam. 26 déc., 10h-13h | fin de la 1re partie (pouvoir réglementaire, démocratie locale, finances) + début de la 2e | p. 37-50 (14 p.) |
-> | dim. 27 déc., 9h-12h (avant : santé) | 2e partie | p. 51-63 (13 p.) |
-> | lun. 28 déc., 14h-15h (avant : méthodo cas pratique) | 2e partie | p. 64-68 (5 p.) |
-> | jeu. 31 déc., 14h-15h | 2e partie | p. 69-73 (5 p.) |
-> | lun. 11 janv., 9h-12h | fin du cours, feuille blanche sur tout le cours, entraînement chronométré d'1 h | p. 74-80 (7 p.) |
+> | sam. 19 déc., 9h-12h | intro + début de l'acte 1 (arrêté à la p. 7) | p. 1-7 |
+> | mar. 22 déc., 9h-12h | fin des principes de l'acte 1, libre administration, début des transferts | p. 7-20 (14 p.) |
+> | sam. 26 déc., 10h-13h | fin de l'acte 1 + acte 2 jusqu'à l'expérimentation | p. 20-33 (14 p.) |
+> | lun. 28 déc., 14h-15h | l'expérimentation | p. 33-37 (5 p.) |
+> | jeu. 31 déc., 14h-15h | pouvoir réglementaire local, démocratie locale | p. 37-42 (5 p.) |
+> | sam. 9 janv., 9h-12h | autonomie financière (fin de la 1re partie) + début de la 2e | p. 42-55 (14 p.) |
+> | dim. 10 janv., 9h-12h | 2e partie | p. 56-69 (14 p.) |
+> | lun. 11 janv., 9h-12h | fin du cours + entraînement chronométré d'1 h | p. 70-80 (11 p.) |
 > | mar. 12 janv., 9h-12h | repasse du jour J (1er pomodoro toujours en urbanisme) | rien de nouveau |
 >
-> Le découpage de la 2e partie est fait au nombre de pages : s'arrêter à la fin de la sous-partie la plus proche et décaler la séance suivante d'autant.
+> **Séances découpables** : chaque séance de 3 h peut se faire en 2 blocs d'1h30 ou en 3 blocs d'1 h répartis dans la journée. Le découpage des pages par bloc est écrit dans chaque séance de l'appli (ex. 22 déc. : 1h30 = p. 7-13 puis p. 14-20 ; 1 h = p. 7-11, p. 12-16, p. 17-20). Si un bloc saute, ses pages passent au début de la séance suivante, sans dépasser 14 pages ce jour-là.
 >
-> **Santé** : la lecture des p. 31-45 passe du 23 déc. au sam. 9 janv. (9h-12h), celle des p. 46-59 du 27 déc. au dim. 10 janv. (9h-12h). Les consolidations des 13, 15, 16 et 17 janv. ne bougent pas.
+> Le découpage de la 2e partie (pas encore reçue) est fait au nombre de pages : s'arrêter à la fin de la sous-partie la plus proche.
 >
 > **Méthodo** : tout ce qui portait sur le cas pratique est supprimé (demande du 19 déc.). On ne garde que le commentaire d'arrêt : séance du 18 déc. et commentaire chronométré du 2 janv. Les exercices « cas pratique court » des séances de fiscalité deviennent des fiches d'arrêt avec plan de commentaire. Dans l'appli, la carte et le QCM sur le cas pratique sont retirés.
+>
+> **Appli** : dans le calendrier, chaque partiel est coloré de la couleur de sa matière (comme les petits points).
 >
 > Heures : env 32, fisca 27, santé 24, collectivités 23, urba 16, éco 10, géo 9, méthodo 7 (148 h, 56 séances).
 
@@ -66,7 +68,7 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 ## Les trois phases
 1. **10 au 24 déc. : 1re lecture** de tout, en alternant les matières. Fiscalité dès le 11 déc., collectivités, éco et géo à partir du 19 déc. Des rappels d'1 h l'après-midi reprennent la matière vue un ou deux jours plus tôt.
 2. **26 déc. au 4 janv. : fin de 1re lecture et consolidation**, avec un commentaire d'arrêt chronométré le 2 janv. Pas de dissertation ni de cas pratique : la méthodo porte uniquement sur le commentaire d'arrêt.
-3. **Janvier : repasses finales** (collectivités les 11-12 janv., santé du 13 au 17 janv.), et un créneau tampon le 17 janv. après-midi.
+3. **Janvier : fin des collectivités et repasses finales** (collectivités du 9 au 12 janv., santé du 13 au 17 janv.), et un créneau tampon le 17 janv. après-midi.
 
 ## Ce qui manque
 - Les créneaux du 18 au 21 janv. : en attente, selon les dates d'examens. Le planning s'arrête au 17 janv.
