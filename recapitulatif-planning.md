@@ -14,6 +14,8 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 >
 > **Appli** : 34 cartes « Géographie env. » (g1 à g34) et 9 QCM ajoutés. L'onglet Examens affiche l'oral à 14h20.
 
+> **Mise à jour du 19 déc. 2026 (16h) : santé.** La séance allégée du 19 déc. (14h-15h30) n'a pas eu lieu : elle est retirée et ses pages réparties sur les séances de santé suivantes, à 14 pages par jour au plus. Nouvelle répartition : dim. 20 déc. p. 1-14, mer. 23 déc. p. 15-28, dim. 27 déc. p. 29-42, mer. 13 janv. p. 43-56, ven. 15 janv. p. 57-59 + plan général + une simulation d'oral (au lieu de deux). Les séances des 16 et 17 janv. ne changent pas. Santé : 21 h. Total : 141 h, 53 séances.
+
 > **Mise à jour du 19 déc. 2026 (midi) : séance de santé allégée et séances du train retirées.** Le total passe de 148 h à 142,5 h (54 séances) : il n'y a plus de créneau libre pour rattraper ces heures, alors leur contenu est réparti sur les séances existantes, à 14 pages par jour au plus.
 > - **Santé** (Fabien pas en forme) : la séance du 19 déc. après-midi est réduite à 1h30 (14h-15h30, p. 1-8). Nouvelle répartition : 20 déc. p. 9-22, 23 déc. p. 23-36, 27 déc. p. 37-50, et le mer. 13 janv. fin de la lecture (p. 51-59), plan général et une simulation d'oral. Santé : 22,5 h.
 > - **Fiscalité** : la lecture du train du 18 déc. (p. 1-17) est retirée. Nouvelle répartition : 21 déc. p. 1-14, 24 déc. p. 15-28, 28 déc. p. 29-42, 29 déc. p. 43-56, 30 déc. p. 57-70, et le sam. 2 janv. au matin la fin du cours (p. 71-75) et la carte du cours, avant la consolidation. Fiscalité : 24 h.
