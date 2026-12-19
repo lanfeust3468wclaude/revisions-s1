@@ -55,7 +55,7 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 >
 > **Méthodo** : tout ce qui portait sur le cas pratique est supprimé (demande du 19 déc.). On ne garde que le commentaire d'arrêt : séance du 18 déc. et commentaire chronométré du 2 janv. Les exercices « cas pratique court » des séances de fiscalité deviennent des fiches d'arrêt avec plan de commentaire. Dans l'appli, la carte et le QCM sur le cas pratique sont retirés.
 >
-> **Appli** : dans le calendrier, chaque partiel est coloré de la couleur de sa matière (comme les petits points).
+> **Appli** : dans le calendrier, chaque partiel est coloré de la couleur de sa matière (comme les petits points), et un petit chiffre de la même couleur à côté de la date indique le coefficient de la matière (env 4, fisca 4, collectivités 3, santé 3, urba 2, géo 1, éco 1).
 >
 > Heures : env 32, fisca 27, santé 24, collectivités 23, urba 16, éco 10, géo 9, méthodo 7 (148 h, 56 séances).
 
