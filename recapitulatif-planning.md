@@ -2,6 +2,24 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Mise à jour du 19 déc. 2026 : collectivités territoriales (80 pages au lieu de 44)**. Le cours compte une 2e partie (p. 45-80) pas encore reçue. Les heures des autres matières ne bougent pas et le total reste de 148 h : collectivités passe de 22 h à 23 h, la méthodo de 8 h à 7 h (la découverte du cas pratique du 28 déc. laisse sa place, aucun examen connu n'étant un cas pratique). Le .ics n'est pas modifié : la référence est ce document et l'appli.
+>
+> | Séance | Programme | Pages |
+> |---|---|---|
+> | sam. 19 déc., 9h-12h | intro + acte 1 jusqu'à la clause générale de compétence (inchangé) | p. 1-13 (13 p.) |
+> | mar. 22 déc., 9h-12h | libre administration, transferts, contrôle de légalité (inchangé) | p. 13-24 (12 p.) |
+> | sam. 26 déc., 10h-13h | acte 2 : de la révision de 2003 à l'expérimentation | p. 24-37 (14 p.) |
+> | lun. 28 déc., 14h-15h (ex-méthodo) | pouvoir réglementaire local, démocratie locale | p. 37-42 (5 p.) |
+> | jeu. 31 déc., 14h-15h | autonomie financière + rappel actif de la 1re partie | p. 42-44 (3 p.) |
+> | sam. 9 janv., 9h-12h | 2e partie du cours (était : consolidation) | p. 45-57 (13 p.) |
+> | dim. 10 janv., 9h-12h | 2e partie du cours (était : repasse) | p. 58-70 (13 p.) |
+> | lun. 11 janv., 9h-12h | fin du cours + entraînement chronométré d'1 h (était : repasse) | p. 71-80 (10 p.) |
+> | mar. 12 janv., 9h-12h | repasse finale du jour J (1er pomodoro toujours en urbanisme) | aucune page nouvelle |
+>
+> Jamais plus de 14 pages par jour. Le découpage de la 2e partie est fait au nombre de pages : s'arrêter à la fin de la sous-partie la plus proche et décaler la séance suivante d'autant.
+>
+> Heures : env 32, fisca 27, santé 24, collectivités 23, urba 16, éco 10, géo 9, méthodo 7 (148 h, 56 séances).
+
 > **Mise à jour du 13 déc. 2026** : trois changements, mêmes identifiants (réimporter le .ics suffit à mettre l'agenda à jour). Heures par matière inchangées (148 h).
 > - **18 déc., journée de train (4h30)** : la fiscalité p. 1-17 devient une lecture sans écrire (surligneur + cartes de l'appli sur le téléphone), et la méthodo se limite à lire une fiche méthode et un commentaire corrigé. La fiche des p. 1-17 est faite au début de la séance de fiscalité du 21 déc. Les horaires (9h-12h et 14h-15h) sont à caler sur ceux du train.
 > - **27 déc.** : plus d'Eurostar, le bonus facultatif est supprimé. L'après-midi libre (14h-17h) accueille la repasse finale n° 1 de droit de l'env.
@@ -46,5 +64,5 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 
 ## Ce qui manque
 - Les créneaux du 18 au 21 janv. : en attente, selon les dates d'examens. Le planning s'arrête au 17 janv.
-- Les cours de collectivités, d'éco et de géo : Fabien les envoie quand il les aura tous, et on ajustera alors ces séances.
+- La 2e partie du cours de collectivités (p. 45-80), et les cours d'éco et de géo : Fabien les envoie quand il les aura, et on ajustera alors ces séances.
 - Les modalités d'examen en droit de l'env. et en collectivités (écrit ou oral ?).
