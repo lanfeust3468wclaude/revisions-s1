@@ -2,6 +2,18 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Mise à jour du 19 déc. 2026 (midi) : géographie de l'environnement.** Oral le **jeu. 7 janv. à 14h20** (l'en-tête du cours indique « Questions de cours »). À réviser : le Cours 1 (5 p.), le guide FFEM sur la restauration des mangroves p. 10 à 16 (numéros imprimés sur les pages, soit les parties 1 à 3 : « Les mangroves », « Écologie », « Diversités biologiques et culturelles, services rendus ») et la vidéo Reporterre « Les mangroves, précieuses forêts des mers » (17 min). Mêmes 3 séances, mêmes horaires, toujours 9 h : 12 pages et une vidéo, c'est un volume léger.
+>
+> | Séance | Programme |
+> |---|---|
+> | mar. 22 déc., 14h-17h (étape 1) | 🍅1 Cours 1, partie I (frise des courants) · 🍅2 Cours 1, parties II à IV · 🍅3 guide p. 10-16 (fiche « Mangroves » en 4 cases) |
+> | jeu. 31 déc., 9h-12h (vidéo + étapes 2 et 3) | 🍅1 vidéo (17 min) + rappel actif sur le Cours 1 · 🍅2 **créneau Paul Durand** (sinon cartes de l'appli + feuille blanche mangroves) · 🍅3 3 questions de cours à voix haute, 5 min chacune |
+> | jeu. 7 janv., 9h-12h (étape 4) | 🍅1 feuille blanche Cours 1 · 🍅2 feuille blanche mangroves (+ Paul Durand) · 🍅3 oral blanc (2 questions), puis pause avant l'oral de 14h20 |
+>
+> **Quand les documents de Paul Durand arriveront** : ils prennent le 🍅2 du 31 déc. (lecture + fiche) s'ils font jusqu'à 8 pages environ ; au-delà, on réorganise la séance du 31 déc. (et l'oral à voix haute passe au 7 janv.). Il faudra aussi ajouter leurs cartes et QCM dans l'appli et les intégrer à la repasse du 7 janv. Rien n'est inventé d'ici là.
+>
+> **Appli** : 34 cartes « Géographie env. » (g1 à g34) et 9 QCM ajoutés. L'onglet Examens affiche l'oral à 14h20.
+
 > **Précision du 19 déc. 2026 : examen d'économie de l'environnement** = écrit d'1 h, des questions de cours (mar. 19 janv., 9h-10h). L'onglet Examens de l'appli l'indique, et les 4 séances d'éco s'y adaptent : fiche par notion (définition, mécanisme, exemple), entraînement à 3 questions de cours le 14 janv., examen blanc chronométré le 16 janv.
 
 > **Correction du 19 déc. 2026 : ordre des étapes.** Toutes les matières ont été vérifiées : dans chacune, les étapes se suivent maintenant dans l'ordre (1 → 2 → 3 → 4). Seul le droit de l'environnement posait problème :
@@ -47,7 +59,7 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 > |---|---|---|
 > | Fiscalité env. (écrit 3 h) | mar. 5 janv., 9h-12h | 4 janv. matin (repasse finale) |
 > | Droit de l'env. | mer. 6 janv., 10h30-13h | 4 janv. 14h (flash arrêts) |
-> | Géographie env. | jeu. 7 janv., 14h30-17h30 | 7 janv. matin (repasse du jour J) |
+> | Géographie env. (oral) | jeu. 7 janv., 14h20 | 7 janv. matin (repasse + oral blanc) |
 > | Collectivités (écrit 1 h) | mar. 12 janv., 16h-17h | 12 janv. matin (flash, si l'urba n'est pas le matin) |
 > | Urbanisme (oral) | mar. 12 janv. (heure à confirmer) | 10 janv. après-midi (+ 8 janv. matin) |
 > | Santé (oral) | lun. 18 janv. (heure à confirmer) | 17 janv. (matin + tampon) |
@@ -80,5 +92,5 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 
 ## Ce qui manque
 - Les créneaux du 18 au 21 janv. : en attente, selon les dates d'examens. Le planning s'arrête au 17 janv.
-- La 2e partie du cours de collectivités (p. 45-80), et les cours d'éco et de géo : Fabien les envoie quand il les aura, et on ajustera alors ces séances.
+- La 2e partie du cours de collectivités (p. 45-80), le cours d'éco et les documents de géo de Paul Durand : Fabien les envoie quand il les aura, et on ajustera alors ces séances.
 - La modalité d'examen en droit de l'env. (écrit ou oral ?).
