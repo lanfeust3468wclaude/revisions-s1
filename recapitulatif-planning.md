@@ -14,6 +14,13 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 >
 > **Appli** : 34 cartes « Géographie env. » (g1 à g34) et 9 QCM ajoutés. L'onglet Examens affiche l'oral à 14h20.
 
+> **Mise à jour du 19 déc. 2026 (midi) : séance de santé allégée et séances du train retirées.** Le total passe de 148 h à 142,5 h (54 séances) : il n'y a plus de créneau libre pour rattraper ces heures, alors leur contenu est réparti sur les séances existantes, à 14 pages par jour au plus.
+> - **Santé** (Fabien pas en forme) : la séance du 19 déc. après-midi est réduite à 1h30 (14h-15h30, p. 1-8). Nouvelle répartition : 20 déc. p. 9-22, 23 déc. p. 23-36, 27 déc. p. 37-50, et le mer. 13 janv. fin de la lecture (p. 51-59), plan général et une simulation d'oral. Santé : 22,5 h.
+> - **Fiscalité** : la lecture du train du 18 déc. (p. 1-17) est retirée. Nouvelle répartition : 21 déc. p. 1-14, 24 déc. p. 15-28, 28 déc. p. 29-42, 29 déc. p. 43-56, 30 déc. p. 57-70, et le sam. 2 janv. au matin la fin du cours (p. 71-75) et la carte du cours, avant la consolidation. Fiscalité : 24 h.
+> - **Méthodo** : la découverte du commentaire d'arrêt du train (18 déc.) est intégrée au 1er pomodoro de la séance du sam. 2 janv. après-midi, suivie d'un entraînement chronométré. Méthodo : 6 h. Le badge « Révisions sur rails » est retiré.
+>
+> Heures : env 32, fisca 24, collectivités 23, santé 22,5, urba 16, éco 10, géo 9, méthodo 6 (142,5 h, 54 séances).
+
 > **Précision du 19 déc. 2026 : examen d'économie de l'environnement** = écrit d'1 h, des questions de cours (mar. 19 janv., 9h-10h). L'onglet Examens de l'appli l'indique, et les 4 séances d'éco s'y adaptent : fiche par notion (définition, mécanisme, exemple), entraînement à 3 questions de cours le 14 janv., examen blanc chronométré le 16 janv.
 
 > **Correction du 19 déc. 2026 : ordre des étapes.** Toutes les matières ont été vérifiées : dans chacune, les étapes se suivent maintenant dans l'ordre (1 → 2 → 3 → 4). Seul le droit de l'environnement posait problème :
