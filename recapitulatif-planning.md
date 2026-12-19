@@ -2,6 +2,12 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Correction du 19 déc. 2026 : ordre des étapes.** Toutes les matières ont été vérifiées : dans chacune, les étapes se suivent maintenant dans l'ordre (1 → 2 → 3 → 4). Seul le droit de l'environnement posait problème :
+> - 11 et 14 déc. : les rappels d'1 h faits pendant la phase de lecture s'appellent « Étape 1/4 Rappel actif des pages déjà lues » (avant : 2/4, alors que des lectures 1/4 venaient après).
+> - 16 déc. après-midi : « Étape 3/4 Consolidation par le rappel actif » (avant : 2/4, après la consolidation 3/4 du matin).
+> - 4 janv. après-midi : « Étape 4/4 Repasse finale, format flash (n° 3) » (avant : 2/4, après les repasses 4/4 des 27 déc. et 3 janv.).
+> Le contenu et les horaires de ces séances ne changent pas. Les autres matières (fiscalité, santé, collectivités, urbanisme, économie, géographie, méthodo) étaient déjà dans l'ordre.
+
 > **Mise à jour du 19 déc. 2026 (fin de matinée) : collectivités territoriales, 80 pages, rapprochées du partiel du 12 janv.** Fabien s'est arrêté à la p. 7 le 19 déc. (malade). L'échange avec la santé fait plus tôt dans la matinée est annulé : la santé retrouve ses séances des 23 et 27 déc., et la 2e partie de collectivités est lue du 9 au 11 janv., juste avant l'examen. Total inchangé (148 h) : collectivités 23 h, méthodo 7 h. Le .ics n'est pas modifié : la référence est ce document et l'appli.
 >
 > **Collectivités** (jamais plus de 14 pages par jour) :
