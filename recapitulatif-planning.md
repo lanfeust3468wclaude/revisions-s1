@@ -14,6 +14,8 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 >
 > **Appli** : 34 cartes « Géographie env. » (g1 à g34) et 9 QCM ajoutés. L'onglet Examens affiche l'oral à 14h20.
 
+> **Mise à jour du 19 déc. 2026 (16h) : lundi 4 janv. réorganisé** pour finir la journée sur la fiscalité, la veille de son examen. 9h-10h : flash de droit de l'env. (avant : 14h-15h). 10h-12h : repasse finale de fiscalité, feuilles blanches (avant : 9h-12h). 14h-15h : fin de la repasse de fiscalité, flashcards et derniers trous. Mêmes heures, mêmes créneaux de l'agenda.
+
 > **Mise à jour du 19 déc. 2026 (16h) : santé.** La séance allégée du 19 déc. (14h-15h30) n'a pas eu lieu : elle est retirée et ses pages réparties sur les séances de santé suivantes, à 14 pages par jour au plus. Nouvelle répartition : dim. 20 déc. p. 1-14, mer. 23 déc. p. 15-28, dim. 27 déc. p. 29-42, mer. 13 janv. p. 43-56, ven. 15 janv. p. 57-59 + plan général + une simulation d'oral (au lieu de deux). Les séances des 16 et 17 janv. ne changent pas. Santé : 21 h. Total : 141 h, 53 séances.
 
 > **Mise à jour du 19 déc. 2026 (midi) : séance de santé allégée et séances du train retirées.** Le total passe de 148 h à 142,5 h (54 séances) : il n'y a plus de créneau libre pour rattraper ces heures, alors leur contenu est réparti sur les séances existantes, à 14 pages par jour au plus.
@@ -66,8 +68,8 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 >
 > | Examen | Date | Dernière séance avant |
 > |---|---|---|
-> | Fiscalité env. (écrit 3 h) | mar. 5 janv., 9h-12h | 4 janv. matin (repasse finale) |
-> | Droit de l'env. | mer. 6 janv., 10h30-13h | 4 janv. 14h (flash arrêts) |
+> | Fiscalité env. (écrit 3 h) | mar. 5 janv., 9h-12h | 4 janv. 10h-12h + 14h-15h (repasse finale, en fin de journée) |
+> | Droit de l'env. | mer. 6 janv., 10h30-13h | 4 janv. 9h-10h (flash arrêts) |
 > | Géographie env. (oral) | jeu. 7 janv., 14h20 | 7 janv. matin (repasse + oral blanc) |
 > | Collectivités (écrit 1 h) | mar. 12 janv., 16h-17h | 12 janv. matin (flash, si l'urba n'est pas le matin) |
 > | Urbanisme (oral) | mar. 12 janv. (heure à confirmer) | 10 janv. après-midi (+ 8 janv. matin) |
