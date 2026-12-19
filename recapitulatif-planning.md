@@ -2,6 +2,8 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Précision du 19 déc. 2026 : examen d'économie de l'environnement** = écrit d'1 h, des questions de cours (mar. 19 janv., 9h-10h). L'onglet Examens de l'appli l'indique, et les 4 séances d'éco s'y adaptent : fiche par notion (définition, mécanisme, exemple), entraînement à 3 questions de cours le 14 janv., examen blanc chronométré le 16 janv.
+
 > **Correction du 19 déc. 2026 : ordre des étapes.** Toutes les matières ont été vérifiées : dans chacune, les étapes se suivent maintenant dans l'ordre (1 → 2 → 3 → 4). Seul le droit de l'environnement posait problème :
 > - 11 et 14 déc. : les rappels d'1 h faits pendant la phase de lecture s'appellent « Étape 1/4 Rappel actif des pages déjà lues » (avant : 2/4, alors que des lectures 1/4 venaient après).
 > - 16 déc. après-midi : « Étape 3/4 Consolidation par le rappel actif » (avant : 2/4, après la consolidation 3/4 du matin).
@@ -49,7 +51,7 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 > | Collectivités (écrit 1 h) | mar. 12 janv., 16h-17h | 12 janv. matin (flash, si l'urba n'est pas le matin) |
 > | Urbanisme (oral) | mar. 12 janv. (heure à confirmer) | 10 janv. après-midi (+ 8 janv. matin) |
 > | Santé (oral) | lun. 18 janv. (heure à confirmer) | 17 janv. (matin + tampon) |
-> | Économie env. | mar. 19 janv., 9h-10h | 16 janv. après-midi (+ 14 janv. matin) |
+> | Économie env. (écrit 1 h, questions de cours) | mar. 19 janv., 9h-10h | 16 janv. après-midi (+ 14 janv. matin) |
 >
 > Heures : env 32, fisca 27, santé 24, collectivités 22, urba 16, éco 10, géo 9, méthodo 8 (148 h, 56 séances). Les 7 matins libres des semaines d'examens (7, 8, 11, 12, 13, 14 et 15 janv.) ont reçu une séance de 3 h.
 
@@ -79,4 +81,4 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 ## Ce qui manque
 - Les créneaux du 18 au 21 janv. : en attente, selon les dates d'examens. Le planning s'arrête au 17 janv.
 - La 2e partie du cours de collectivités (p. 45-80), et les cours d'éco et de géo : Fabien les envoie quand il les aura, et on ajustera alors ces séances.
-- Les modalités d'examen en droit de l'env. et en collectivités (écrit ou oral ?).
+- La modalité d'examen en droit de l'env. (écrit ou oral ?).
