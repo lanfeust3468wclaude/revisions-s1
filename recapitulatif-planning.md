@@ -7,15 +7,15 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 > | Séance | Programme |
 > |---|---|
 > | dim. 20 déc., 14h-17h (étape 1, avancée du 22 déc.) | 🍅1 Cours 1, partie I (frise des courants) · 🍅2 Cours 1, parties II à IV · 🍅3 guide p. 10-16 (fiche « Mangroves » en 4 cases) |
-> | mer. 30 déc., 15h-18h (étape 2, ajoutée le 20 déc.) | 🍅1 feuille blanche Cours 1 · 🍅2 fiche « Mangroves » + cartes (ou Paul Durand) · 🍅3 2 questions à voix haute |
 > | jeu. 31 déc., 9h-12h (vidéo + étapes 2 et 3) | 🍅1 vidéo (17 min) + rappel actif sur le Cours 1 · 🍅2 **créneau Paul Durand** (sinon cartes de l'appli + feuille blanche mangroves) · 🍅3 3 questions de cours à voix haute, 5 min chacune |
+> | ven. 1er janv., 10h-13h (étape 3, ajoutée le 20 déc.) | 🍅1 feuille blanche Cours 1 · 🍅2 Paul Durand ou fiche « Mangroves » + cartes · 🍅3 3 questions à voix haute |
 > | jeu. 7 janv., 9h-12h (étape 4) | 🍅1 feuille blanche Cours 1 · 🍅2 feuille blanche mangroves (+ Paul Durand) · 🍅3 oral blanc (2 questions), puis pause avant l'oral de 14h20 |
 >
 > **Quand les documents de Paul Durand arriveront** : ils prennent le 🍅2 du 31 déc. (lecture + fiche) s'ils font jusqu'à 8 pages environ ; au-delà, on réorganise la séance du 31 déc. (et l'oral à voix haute passe au 7 janv.). Il faudra aussi ajouter leurs cartes et QCM dans l'appli et les intégrer à la repasse du 7 janv. Rien n'est inventé d'ici là.
 >
 > **Appli** : 34 cartes « Géographie env. » (g1 à g34) et 9 QCM ajoutés. L'onglet Examens affiche l'oral à 14h20.
 
-> **Mise à jour du 20 déc. 2026 (après-midi) : +3 h de géographie.** Tous les créneaux de l'agenda étant déjà pris, une séance est ajoutée le **mer. 30 déc., 15h-18h**, juste après l'heure d'urbanisme et la veille de la séance de géo du 31 déc. (le 6 janv. et le 24 déc. après-midi ne conviennent pas) : rappel actif de tout ce qui a été fiché le 20 déc., cartes de l'appli et un premier entraînement à l'oral. Géographie : 12 h. Total : 144 h, 55 séances. Les autres matières ne bougent pas.
+> **Mise à jour du 20 déc. 2026 (après-midi) : +3 h de géographie.** Tous les créneaux de l'agenda étant déjà pris, une séance est ajoutée le **ven. 1er janv., 10h-13h** (choix de Jules-Etienne), le lendemain de la séance de géo du 31 déc. : consolidation de tout le programme (Cours 1, mangroves, vidéo, documents de Paul Durand s'ils sont arrivés) et entraînement à l'oral. Géographie : 12 h. Total : 144 h, 55 séances. Les autres matières ne bougent pas.
 
 > **Mise à jour du 20 déc. 2026 : économie et géographie échangées.** Les notes d'économie ne sont pas encore arrivées. La lecture de géographie (Cours 1 + guide mangroves p. 10-16) passe donc au **dim. 20 déc., 14h-17h**, et la lecture d'économie au **mar. 22 déc., 14h-17h**. Le rappel d'éco du 26 déc. et toutes les autres séances ne bougent pas. Si les notes d'éco ne sont toujours pas là le 22, on la décale encore.
 
