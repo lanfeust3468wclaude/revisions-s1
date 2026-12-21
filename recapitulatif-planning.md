@@ -2,6 +2,8 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Mise à jour du 21 déc. 2026 : oral d'urbanisme le mar. 12 janv. à 10h40.** La séance de collectivités du 12 janv. (9h-12h) chevauchait l'oral : elle devient une repasse de 2 h, de **12h30 à 14h30**, juste avant l'écrit de collectivités de 16h. Collectivités : 22 h au lieu de 23 h.
+
 > **Mise à jour du 19 déc. 2026 (midi) : géographie de l'environnement.** Oral le **jeu. 7 janv. à 14h20** (l'en-tête du cours indique « Questions de cours »). À réviser : le Cours 1 (5 p.), le guide FFEM sur la restauration des mangroves p. 10 à 16 (numéros imprimés sur les pages, soit les parties 1 à 3 : « Les mangroves », « Écologie », « Diversités biologiques et culturelles, services rendus ») et la vidéo Reporterre « Les mangroves, précieuses forêts des mers » (17 min). Mêmes 3 séances, mêmes horaires, toujours 9 h : 12 pages et une vidéo, c'est un volume léger.
 >
 > | Séance | Programme |
@@ -52,7 +54,7 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 > | sam. 9 janv., 9h-12h | autonomie financière (fin de la 1re partie) + début de la 2e | p. 42-55 (14 p.) |
 > | dim. 10 janv., 9h-12h | 2e partie | p. 56-69 (14 p.) |
 > | lun. 11 janv., 9h-12h | fin du cours + entraînement chronométré d'1 h | p. 70-80 (11 p.) |
-> | mar. 12 janv., 9h-12h | repasse du jour J (1er pomodoro toujours en urbanisme) | rien de nouveau |
+> | mar. 12 janv., 12h30-14h30 | repasse du jour J (2 pomodoros, après l'oral d'urba) | rien de nouveau |
 >
 > **Séances découpables** : chaque séance de 3 h peut se faire en 2 blocs d'1h30 ou en 3 blocs d'1 h répartis dans la journée. Le découpage des pages par bloc est écrit dans chaque séance de l'appli (ex. 22 déc. : 1h30 = p. 7-13 puis p. 14-20 ; 1 h = p. 7-11, p. 12-16, p. 17-20). Si un bloc saute, ses pages passent au début de la séance suivante, sans dépasser 14 pages ce jour-là.
 >
@@ -76,8 +78,8 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 > | Fiscalité env. (écrit 3 h) | mar. 5 janv., 9h-12h | 4 janv. 10h-12h + 14h-15h (repasse finale, en fin de journée) |
 > | Droit de l'env. | mer. 6 janv., 10h30-13h | 4 janv. 9h-10h (flash arrêts) |
 > | Géographie env. (oral) | jeu. 7 janv., 14h20 | 7 janv. matin (repasse + oral blanc) |
-> | Collectivités (écrit 1 h) | mar. 12 janv., 16h-17h | 12 janv. matin (flash, si l'urba n'est pas le matin) |
-> | Urbanisme (oral) | mar. 12 janv. (heure à confirmer) | 10 janv. après-midi (+ 8 janv. matin) |
+> | Collectivités (écrit 1 h) | mar. 12 janv., 16h-17h | 12 janv., 12h30-14h30 (repasse, après l'oral d'urba) |
+> | Urbanisme (oral) | mar. 12 janv., 10h40 (heure confirmée le 21 déc.) | 10 janv. après-midi (+ 8 janv. matin) |
 > | Santé (oral) | lun. 18 janv. (heure à confirmer) | 17 janv. (matin + tampon) |
 > | Économie env. (écrit 1 h, questions de cours) | mar. 19 janv., 9h-10h | 16 janv. après-midi (+ 14 janv. matin) |
 >
