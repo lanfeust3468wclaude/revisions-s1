@@ -2,6 +2,18 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Mise à jour du 22 déc. 2026 (13h) : 6 h de plus en collectivités territoriales**, sans contenu supplémentaire (demande de Jules-Etienne).
+>
+> | Date | Collectivités | Programme |
+> |---|---|---|
+> | jeu. 31 déc. | **13h-15h** (avant : 14h-15h) | p. 37-42, en 2 h |
+> | ven. 8 janv. | **13h-15h** (nouvelle séance) | rappel actif des p. 1-42, aucune page nouvelle |
+> | sam. 9 janv. | 9h-12h + **13h-14h** | p. 42-52 le matin, p. 53-55 à 13h |
+> | dim. 10 janv. | 9h-12h + **13h-14h** | p. 56-66 le matin, p. 67-69 à 13h |
+> | lun. 11 janv. | 9h-12h + **13h-14h** | p. 70-80 le matin, entraînement chronométré à 13h |
+>
+> Collectivités : 28 h au lieu de 22 h. Total : 149 h, 59 séances. Les autres matières ne bougent pas. Le .ics n'est pas modifié.
+
 > **Mise à jour du 22 déc. 2026 : économie reportée au mar. 29 déc., fiscalité avancée.** Les notes d'économie ne sont pas encore arrivées : il n'y a plus d'économie aujourd'hui. Cette version remplace celle du matin (la séance de méthodo de 14h est retirée).
 >
 > | Créneau | Avant | Maintenant |
