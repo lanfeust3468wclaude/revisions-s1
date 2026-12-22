@@ -742,7 +742,7 @@ function vPlanning(){
  const lst=Object.keys(weeks).sort().map(k=>`<div class="week">Semaine du ${fmtD(k)}</div><div class="list">${weeks[k].map(sessRow).join("")}</div>`).join("");
  return `<div class="grid two"><div><div class="card"><div class="monthnav"><button class="btn ghost" data-mo="-1" ${calM==="2026-12"?"disabled":""} aria-label="Mois précédent">‹</button><h2>${MOISL[m-1]} ${y}</h2><button class="btn ghost" data-mo="1" ${calM==="2027-01"?"disabled":""} aria-label="Mois suivant">›</button></div><div class="cal">${cells}</div><div style="margin-top:12px">${legend}</div><p class="small mute" style="margin:8px 0 0">Touche un jour pour voir ses séances. Un point cerclé de vert = séance faite. Sur un jour de partiel, le petit chiffre en couleur à côté de la date = coefficient de la matière.</p></div>
  ${selDay?`<div class="card" style="margin-top:14px"><h3>${fmtD(selDay)}</h3>${selEx}<div class="list" style="margin-top:10px">${sel.length?sel.map(sessRow).join(""):`<p class="mute">Pas de séance prévue ce jour-là. Repos bien mérité.</p>`}</div></div>`:""}</div>
- <div><h2>Toutes les séances</h2><p class="small mute" style="margin:4px 0 0">${NS} séances, ${String(TH).replace(".",",")} h, du 10 déc. au 17 janv. Jusqu’au DST du 17 déc., tous les créneaux sont en droit de l’environnement ; les autres matières reprennent ensuite. Chaque matière se termine avant son examen.</p>${(()=>{const l=lastSwap();return l?`<div class="note" style="margin-top:12px">Dernier échange : ${esc(MAT[l.a.m])} (${slotTxt(l.a)}) et ${esc(MAT[l.b.m])} (${slotTxt(l.b)}).<br><button type="button" class="swb" data-swundo="1">Annuler cet échange</button></div>`:""})()}${lst}</div></div>`;
+ <div><h2>Toutes les séances</h2><p class="small mute" style="margin:4px 0 0">${NS} séances, ${String(TH).replace(".",",")} h, du 10 déc. au 17 janv. Jusqu’au DST du 17 déc., tous les créneaux sont en droit de l’environnement ; les autres matières reprennent ensuite. Chaque matière se termine avant son examen.</p><p class="small mute" style="margin:4px 0 0">Version en ligne du 22 déc. à 15:55.</p>${(()=>{const l=lastSwap();return l?`<div class="note" style="margin-top:12px">Dernier échange : ${esc(MAT[l.a.m])} (${slotTxt(l.a)}) et ${esc(MAT[l.b.m])} (${slotTxt(l.b)}).<br><button type="button" class="swb" data-swundo="1">Annuler cet échange</button></div>`:""})()}${lst}</div></div>`;
 }
 
 let fcM=null,fcQ=[],fcI=0,fcShow=false,fcSess=0;
@@ -841,6 +841,25 @@ document.addEventListener("submit",e=>{if(e.target.id!=="addc")return;e.preventD
 document.addEventListener("keydown",e=>{if(cur()==="cartes"&&fcQ[fcI]&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key===" "&&!fcShow){e.preventDefault();fcShow=true;render(false)}else if(fcShow&&e.key==="ArrowRight")answerCard(true);else if(fcShow&&e.key==="ArrowLeft")answerCard(false)}});
 if(today()>="2027-01-01")calM="2027-01";
 replan();render(false);initSync();
+
+/* ---------- mise à jour automatique ----------
+   version.json contient l'empreinte de la dernière mise en ligne. Une page restée ouverte ou en cache se recharge seule. */
+const BUILD="cfc5bcfaef04";
+let lastCheck=0;
+async function checkUpdate(){
+ if(Date.now()-lastCheck<30000)return;lastCheck=Date.now();
+ try{
+  const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const v=(await r.json()).version;if(!v||v===BUILD)return;
+  if(document.querySelector("dialog[open]")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){lastCheck=0;return}
+  if(sessionStorage.getItem("revisions-maj")===v)return;/* un seul essai par version */
+  const f=await fetch(location.pathname,{cache:"reload"});if(!f.ok||!(await f.text()).includes(`BUILD="${v}"`))return;
+  sessionStorage.setItem("revisions-maj",v);location.reload();
+ }catch(e){}
+}
+checkUpdate();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
+setInterval(()=>{if(document.visibilityState==="visible")checkUpdate()},300000);
 }
 </script>
 </body>
