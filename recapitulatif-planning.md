@@ -2,14 +2,18 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
-> **Mise à jour du 22 déc. 2026 : économie décalée à 15h30.** Les notes d'économie ne sont pas encore arrivées. L'après-midi du **mar. 22 déc.** devient :
+> **Mise à jour du 22 déc. 2026 : économie reportée au mar. 29 déc., fiscalité avancée.** Les notes d'économie ne sont pas encore arrivées : il n'y a plus d'économie aujourd'hui. Cette version remplace celle du matin (la séance de méthodo de 14h est retirée).
 >
-> | Horaire | Séance |
-> |---|---|
-> | 14h-15h30 | Méthodo : découvrir le commentaire d'arrêt (fiche d'arrêt + plan, sur l'arrêt Commune d'Annecy) |
-> | 15h30-17h | Économie : lecture + fiche des notions clés (1h30 au lieu de 3 h) |
+> | Créneau | Avant | Maintenant |
+> |---|---|---|
+> | mar. 22 déc., 14h-17h | économie | **fiscalité p. 15-28** (prévue le 24 déc.) |
+> | jeu. 24 déc., 9h-12h | fiscalité p. 15-28 | fiscalité p. 29-42 |
+> | sam. 26 déc., 16h-17h | rappel d'économie | consolidation d'urbanisme (prévue le 30 déc.) |
+> | lun. 28 déc., 9h-12h | fiscalité p. 29-42 | fiscalité p. 43-56 |
+> | mar. 29 déc., 9h-12h | fiscalité p. 43-56 | **économie : lecture + fiche** |
+> | mer. 30 déc., 14h-15h | consolidation d'urbanisme | rappel d'économie |
 >
-> Si les notes d'éco ne sont pas là à 15h30 : avancer en fiscalité (p. 15-21, première moitié de la séance du 24 déc.), et l'économie sera replacée un autre jour. La séance de méthodo du 2 janv. garde son horaire et devient une consolidation suivie de l'entraînement chronométré. Économie : 8,5 h au lieu de 10 h. Méthodo : 7,5 h au lieu de 6 h. Total inchangé : 143 h, 56 séances. Le .ics n'est pas modifié.
+> Les autres séances ne bougent pas (fiscalité p. 57-70 reste le 30 déc. au matin). Heures par matière inchangées, dont économie 10 h, fiscalité 24 h et méthodo 6 h. Total : 143 h, 55 séances. Le .ics n'est pas modifié. Si les notes d'économie manquent encore le 29 déc., on replacera la séance.
 
 > **Mise à jour du 21 déc. 2026 : oral d'urbanisme le mar. 12 janv. à 10h40.** La séance de collectivités du 12 janv. (9h-12h) chevauchait l'oral : elle devient une repasse de 2 h, de **12h30 à 14h30**, juste avant l'écrit de collectivités de 16h. Collectivités : 22 h au lieu de 23 h.
 
