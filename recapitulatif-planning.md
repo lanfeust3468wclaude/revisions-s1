@@ -2,6 +2,15 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Mise à jour du 22 déc. 2026 : économie décalée à 15h30.** Les notes d'économie ne sont pas encore arrivées. L'après-midi du **mar. 22 déc.** devient :
+>
+> | Horaire | Séance |
+> |---|---|
+> | 14h-15h30 | Méthodo : découvrir le commentaire d'arrêt (fiche d'arrêt + plan, sur l'arrêt Commune d'Annecy) |
+> | 15h30-17h | Économie : lecture + fiche des notions clés (1h30 au lieu de 3 h) |
+>
+> Si les notes d'éco ne sont pas là à 15h30 : avancer en fiscalité (p. 15-21, première moitié de la séance du 24 déc.), et l'économie sera replacée un autre jour. La séance de méthodo du 2 janv. garde son horaire et devient une consolidation suivie de l'entraînement chronométré. Économie : 8,5 h au lieu de 10 h. Méthodo : 7,5 h au lieu de 6 h. Total inchangé : 143 h, 56 séances. Le .ics n'est pas modifié.
+
 > **Mise à jour du 21 déc. 2026 : oral d'urbanisme le mar. 12 janv. à 10h40.** La séance de collectivités du 12 janv. (9h-12h) chevauchait l'oral : elle devient une repasse de 2 h, de **12h30 à 14h30**, juste avant l'écrit de collectivités de 16h. Collectivités : 22 h au lieu de 23 h.
 
 > **Mise à jour du 19 déc. 2026 (midi) : géographie de l'environnement.** Oral le **jeu. 7 janv. à 14h20** (l'en-tête du cours indique « Questions de cours »). À réviser : le Cours 1 (5 p.), le guide FFEM sur la restauration des mangroves p. 10 à 16 (numéros imprimés sur les pages, soit les parties 1 à 3 : « Les mangroves », « Écologie », « Diversités biologiques et culturelles, services rendus ») et la vidéo Reporterre « Les mangroves, précieuses forêts des mers » (17 min). Mêmes 3 séances, mêmes horaires, toujours 9 h : 12 pages et une vidéo, c'est un volume léger.
