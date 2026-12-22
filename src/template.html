@@ -144,6 +144,10 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:20px;max-width:52
 dialog::backdrop{background:#0008}
 dialog ol{padding-left:20px;margin:12px 0}dialog li{margin:6px 0}
 dialog a{color:var(--ok)}
+.swb{background:none;border:0;padding:10px 0;font-size:14px;font-weight:600;color:var(--ok);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:block}
+.swopt{display:block;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.swopt .dot{margin-right:6px}.swopt b{display:block;font-size:15px;margin:4px 0}.swopt small{color:var(--mute)}
+.swopt:hover,.swopt:focus-visible{border-color:var(--ok)}
 dialog .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -183,6 +187,11 @@ dialog .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   <div class="acts"><button class="btn main">Activer</button><button type="button" class="btn ghost" id="ghclose">Fermer</button><button type="button" class="btn ghost" id="ghoff" hidden>Désactiver ici</button></div>
  </form>
 </dialog>
+<dialog id="swdlg" aria-labelledby="swtitle">
+ <h2 id="swtitle">Échanger cette séance</h2>
+ <div id="swbody"></div>
+ <div class="acts"><button type="button" class="btn ghost" id="swclose">Fermer</button></div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="sessions" type="application/json">__SESSIONS__</script>
@@ -191,7 +200,8 @@ __CONTENT__
 </script>
 <script>
 {
-const SESS=JSON.parse(document.getElementById('sessions').textContent);
+const BASE=JSON.parse(document.getElementById('sessions').textContent);
+const SESS=[...BASE];/* planning en vigueur : BASE + échanges, recalculé par replan() */
 const MAT={env:"Droit de l’environnement",sante:"Protection de la santé",urba:"Urbanisme",fisca:"Fiscalité env.",coll:"Collectivités territoriales",eco:"Économie env.",geo:"Géographie env.",methodo:"Méthodo"};
 const MATCOL=m=>`var(--${m})`;
 const EXAMS=["env","sante","urba","fisca","coll","eco","geo"];
@@ -215,7 +225,7 @@ const NS=SESS.filter(s=>!s.b).length,TH=SESS.filter(s=>!s.b).reduce((a,s)=>a+s.h
 
 /* ---------- état et sauvegarde ---------- */
 const LKEY="revisions-fabien-v1";
-const blank=()=>({done:{},rev:{},qz:{},days:{},ex:{},cu:{},quizRuns:{},seen:{}});
+const blank=()=>({done:{},rev:{},qz:{},days:{},ex:{},cu:{},quizRuns:{},seen:{},sw:{}});
 let S=blank();
 try{const raw=localStorage.getItem(LKEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 {const dflt={};for(const k in EXDEF)dflt[k]={...EXDEF[k],t:EXDEF[k].t||EXT};S.ex=mergeMap(dflt,S.ex)}
@@ -246,13 +256,13 @@ async function ghRead(){
 function ghWrite(sha,keepalive){
  const n=SESS.filter(s=>isDone(s.id)).length;
  const fait=SESS.filter(s=>isDone(s.id)).map(s=>`${s.d} ${s.s} ${MAT[s.m]}`);
- const body=JSON.stringify({message:`Progression : ${n} séance(s) cochée(s) sur ${NS}`,branch:BR,sha,content:b64(JSON.stringify({...shared(S),resume:{cochees:n,total:NS,heures:hoursDone(),seances:fait}},null,1))});
+ const body=JSON.stringify({message:`Progression : ${n} séance(s) cochée(s) sur ${NS}`,branch:BR,sha,content:b64(JSON.stringify({...shared(S),resume:{cochees:n,total:NS,heures:hoursDone(),seances:fait,version:PLANV,creneaux:moved()}},null,1))});
  return fetch(GH,{method:"PUT",headers:ghHead(),body,keepalive:!!keepalive&&body.length<60000});
 }
 async function syncOnce(){
  for(let i=0;i<4;i++){
   const {sha,data}=await ghRead();
-  const before=stable(S);S=merge(S,data);saveLocal();
+  const before=stable(S);S=merge(S,data);saveLocal();replan();
   if(stable(S)!==before&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||""))render(false);
   const remote=stable(shared(merge(blank(),data)));
   const sent=stable(shared(S));lastSha=sha;lastPull=Date.now();
@@ -302,12 +312,92 @@ document.getElementById("ghform").addEventListener("submit",async e=>{
  const old=token;token=v;dirty=true;dlgMsg.textContent="Vérification…";
  /* une écriture réelle prouve que le jeton a le bon droit */
  let ok=false;
- try{const {sha,data}=await ghRead();S=merge(S,data);saveLocal();const r=await ghWrite(sha);if(!r.ok&&r.status!==409)throw ghErr(r.status);ok=true}
+ try{const {sha,data}=await ghRead();S=merge(S,data);saveLocal();replan();const r=await ghWrite(sha);if(!r.ok&&r.status!==409)throw ghErr(r.status);ok=true}
  catch(err){token=old;dlgMsg.textContent=err.status===401?"GitHub refuse ce jeton : il est incomplet ou expiré.":err.status===403||err.status===404?"Ce jeton n’a pas le droit d’écrire dans le dépôt : vérifie « Contents : Read and write » et le dépôt revisions-s1.":"GitHub ne répond pas. Vérifie la connexion et réessaie."}
  if(!ok)return;
  try{localStorage.setItem(TKEY,v)}catch(err){}
  inp.value="";dlg.close();render(false);toast("Synchro GitHub <em>activée</em>");syncNow();
 });
+
+/* ---------- échanges de séances ----------
+   S.sw[clé]={a,b,v,x,t} : la séance a et la séance b échangent leurs créneaux. x=1 : annulé.
+   v est l'empreinte du planning de base : si le planning est refait, les anciens échanges ne s'appliquent plus. */
+const slotOf=s=>({d:s.d,s:s.s,e:s.e});
+const cmpSlot=(a,b)=>(a.d+a.s<b.d+b.s?-1:1);
+const PLANV=(()=>{let h=5381;for(const s of BASE)for(const c of s.id+s.d+s.s+s.e)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)})();
+const mins=x=>Number(x.slice(0,2))*60+Number(x.slice(3));
+const hm=n=>pad(Math.floor(n/60))+":"+pad(n%60);
+const ORDER={};for(const s of [...BASE].sort(cmpSlot))(ORDER[s.m]=ORDER[s.m]||[]).push(s.id);
+/* l'ordre des étapes d'une matière ne change jamais */
+const inOrder=(pl,m)=>ORDER[m].every((id,i,l)=>!i||pl[l[i-1]].d+pl[l[i-1]].s<pl[id].d+pl[id].s);
+const swapped=(pl,a,b)=>({...pl,[a]:pl[b],[b]:pl[a]});
+const activeSw=()=>Object.entries(S.sw).filter(([,w])=>w&&!w.x&&w.v===PLANV).sort((p,q)=>p[0]<q[0]?-1:1);
+function replan(){
+ const by={};let pl={};for(const s of BASE){by[s.id]=s;pl[s.id]=slotOf(s)}
+ for(const [,w] of activeSw()){const a=by[w.a],b=by[w.b];if(!a||!b||a.h!==b.h)continue;const n=swapped(pl,w.a,w.b);if(inOrder(n,a.m)&&inOrder(n,b.m))pl=n}
+ const out=BASE.map(s=>{const n=pl[s.id],mv=n.d!==s.d||n.s!==s.s,dt=mins(n.s)-mins(s.s);
+  return{...s,...n,mv,x:dt?s.x.replace(/^(🍅|  •).*$/gm,l=>l.replace(/\b\d\d:\d\d\b/g,z=>hm(mins(z)+dt))):s.x}}).sort(cmpSlot);
+ if(out.some(s=>s.mv))for(const m in ORDER){const l=out.filter(s=>s.m===m);l.forEach((s,i)=>{const q=l[i+1];if(q)s.x=s.x.replace(/(Prochaine séance : ).*? à \d\d:\d\d/,(z,p)=>p+fmtD(q.d)+" à "+q.s)})}
+ SESS.splice(0,SESS.length,...out);
+}
+const moved=()=>Object.fromEntries(SESS.filter(s=>s.mv).map(s=>[s.id,`${s.d} ${s.s} ${s.e}`]));
+const nowS=()=>{const d=new Date();return iso(d)+pad(d.getHours())+":"+pad(d.getMinutes())};
+const isPast=s=>s.d+s.e<=nowS();
+const isLast=s=>/4\/4|Repasse finale/.test(s.t);
+/* le commentaire d'arrêt prépare l'écrit de fiscalité : même échéance */
+const exOf=m=>S.ex[m==="methodo"?"fisca":m]||{};
+/* raison pour laquelle une séance ne bouge pas, ou "" */
+function lockWhy(s){
+ if(isDone(s.id))return"Cette séance est déjà faite.";
+ if(isPast(s))return"Ce créneau est déjà passé.";
+ const ex=exOf(s.m).d;
+ if(ex&&(s.d===ex||addD(s.d,1)===ex))return"C’est la dernière ligne droite avant l’examen de cette matière : cette séance reste là.";
+ if(SESS.some(o=>o.id!==s.id&&o.m===s.m&&o.d===s.d))return"Cette séance va avec une autre de la même matière le même jour : elles restent ensemble.";
+ return"";
+}
+/* une séance peut-elle aller dans ce créneau ? */
+function fits(s,slot){
+ const ex=exOf(s.m),base=BASE.find(z=>z.id===s.id);
+ if(ex.d){
+  if(slot.d>ex.d||(slot.d===ex.d&&(!isLast(s)||!ex.h||slot.e>ex.h)))return false;
+  if(/1\/4/.test(s.t)&&addD(slot.d,2)>ex.d)return false;/* pas de lecture à la dernière minute */
+ }
+ if(isLast(s)&&slot.d<base.d)return false;/* une repasse finale ne s'éloigne pas de l'examen */
+ if(s.np&&slot.d<base.d)return false;/* cours pas encore reçu */
+ return true;
+}
+function swapOptions(a){
+ if(lockWhy(a))return[];
+ const pl={};for(const s of SESS)pl[s.id]=slotOf(s);
+ const exd=m=>exOf(m).d||"9999";
+ return SESS.filter(b=>{
+  if(b.id===a.id||b.m===a.m||b.h!==a.h||lockWhy(b)||!fits(a,b)||!fits(b,a))return false;
+  if(SESS.some(o=>o.id!==a.id&&o.id!==b.id&&((o.m===a.m&&o.d===b.d)||(o.m===b.m&&o.d===a.d))))return false;
+  const n=swapped(pl,a.id,b.id);return inOrder(n,a.m)&&inOrder(n,b.m);
+ }).map(b=>{
+  const [early,late]=a.d+a.s<b.d+b.s?[b,a]:[a,b];/* early : la séance avancée */
+  const days=Math.abs(Math.round((parseD(a.d)-parseD(b.d))/864e5));
+  return{b,sc:days+(exd(early.m)<=exd(late.m)?0:3)};
+ }).sort((p,q)=>p.sc-q.sc||cmpSlot(p.b,q.b)).slice(0,5).map(o=>o.b);
+}
+function lastSwap(){const l=activeSw(),k=l.length?l[l.length-1]:null;if(!k)return null;const a=SESS.find(s=>s.id===k[1].a),b=SESS.find(s=>s.id===k[1].b);return a&&b&&(a.mv||b.mv)&&![a,b].some(s=>isDone(s.id)||isPast(s))?{k:k[0],w:k[1],a,b}:null}
+function doSwap(x,y){
+ const a=SESS.find(s=>s.id===x),b=SESS.find(s=>s.id===y);if(!a||!b||!swapOptions(a).includes(b))return;
+ const t=Date.now();S.sw["w"+t]={a:x,b:y,v:PLANV,t};replan();save();swDlg.close();render(false);toast("Séances <em>échangées</em>");
+}
+function undoSwap(){const l=lastSwap();if(!l)return;S.sw[l.k]={...l.w,x:1,t:Date.now()};replan();save();render(false);toast("Échange annulé")}
+const swDlg=document.getElementById("swdlg");
+const slotTxt=s=>`${fmtD(s.d)}, ${s.s}–${s.e}`;
+function openSwap(id){
+ const a=SESS.find(s=>s.id===id);if(!a)return;const why=lockWhy(a),o=swapOptions(a);
+ const exT=m=>{const e=(S.ex[m]||{}).d;return e?`examen ${fmtD(e)}`:""};
+ document.getElementById("swbody").innerHTML=`<p class="small" style="margin:8px 0 0"><span class="dot" style="background:${MATCOL(a.m)}"></span> <b>${esc(MAT[a.m])}</b> · ${slotTxt(a)}<br><span class="mute">${esc(a.t)}</span></p>`+
+ (o.length?`<p class="small mute">Les échanges qui respectent la durée (${String(a.h).replace(".",",")} h), l’ordre des étapes et les examens. Les plus adaptés d’abord.</p><div class="list">${o.map(b=>`<button type="button" class="swopt" data-sw="${a.id}" data-with="${b.id}"><span class="meta"><span class="dot" style="background:${MATCOL(b.m)}"></span>${esc(MAT[b.m])} · ${slotTxt(b)}</span><b>${esc(b.t)}</b><small>${esc(MAT[a.m])} passerait au ${slotTxt(b)}${exT(a.m)?` (${exT(a.m)})`:""}. ${esc(MAT[b.m])} prendrait sa place${exT(b.m)?` (${exT(b.m)})`:""}.</small></button>`).join("")}</div>`
+ :`<p class="note">${why||`Aucun échange ne convient : il faut une autre séance de ${String(a.h).replace(".",",")} h, sans bousculer l’ordre des étapes ni les examens.`}</p>`);
+ swDlg.showModal();
+}
+const swBtn=s=>isDone(s.id)||isPast(s)?"":`<button type="button" class="swb" data-swopen="${s.id}">Échanger</button>`;
+document.getElementById("swclose").addEventListener("click",()=>swDlg.close());
 
 /* ---------- calculs ---------- */
 const allCards=()=>{const c=CARTES.map(x=>({id:x[0],m:x[1],q:x[2],a:x[3],n:x[4]||""}));for(const k in S.cu){const u=S.cu[k];if(!u.del)c.push({id:k,m:u.m,q:u.q,a:u.a,n:"",perso:1})}return c};
@@ -354,7 +444,7 @@ function header(){
  if(prevLevel&&L.n>prevLevel)setTimeout(()=>toast(`Niveau ${L.n} atteint : <em>${esc(L.t)}</em>`),900);
  prevBadges=got;prevLevel=L.n;
 }
-function sessRow(s){const d=isDone(s.id);return `<div class="sess${d?" done":""}"><button class="ck" data-ck="${s.id}" aria-pressed="${d}" aria-label="${d?"Décocher":"Cocher"} la séance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button><div><div class="meta"><span class="dot" style="background:${MATCOL(s.m)}"></span>${esc(MAT[s.m])} · ${fmtD(s.d)} · ${s.s}–${s.e}${s.b?" · bonus":""}${s.tr?" · 🚆 dans le train":""}</div><div class="tt">${esc(s.t)}</div><details><summary>Voir le déroulé</summary><div class="desc">${esc(s.x)}</div></details></div></div>`}
+function sessRow(s){const d=isDone(s.id);return `<div class="sess${d?" done":""}"><button class="ck" data-ck="${s.id}" aria-pressed="${d}" aria-label="${d?"Décocher":"Cocher"} la séance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button><div><div class="meta"><span class="dot" style="background:${MATCOL(s.m)}"></span>${esc(MAT[s.m])} · ${fmtD(s.d)} · ${s.s}–${s.e}${s.mv?" · déplacée":""}${s.b?" · bonus":""}${s.tr?" · 🚆 dans le train":""}</div><div class="tt">${esc(s.t)}</div>${swBtn(s)}<details><summary>Voir le déroulé</summary><div class="desc">${esc(s.x)}</div></details></div></div>`}
 function toggle(id){const s=SESS.find(z=>z.id===id);const nv=!isDone(id);S.done[id]={v:nv,t:Date.now()};if(nv){mark();toast(`Séance validée <em>+${Math.round(s.h*40)} XP</em>. Bien joué !`)}save();render(false)}
 
 function vToday(){
@@ -363,7 +453,7 @@ function vToday(){
  const pom=h?Math.round(h.h):0;
  let hero;
  const dl=DEADLINES.find(e=>e.d>=t);
- if(h){hero=`${dl&&h.m===dl.m&&h.d<=dl.d?`<div class="note" style="margin:0 0 -6px"><b>Préparation du ${esc(dl.t.replace("DST de ","DST de "))}</b> · ${fmtD(dl.d)} à ${dl.h}</div>`:""}<div class="card hero"><div class="when">${h.d===t?"Aujourd’hui":"Prochaine séance · "+fmtD(h.d)}</div><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:6px"><div class="bigtime">${h.s}<span class="mute" style="font-size:.5em"> → ${h.e}</span></div><span class="tag" style="background:${MATCOL(h.m)}">${esc(MAT[h.m])}</span></div>${(()=>{const i=h.t.indexOf(" : ");return i>0?`<div class="when" style="margin-top:10px">${esc(h.t.slice(0,i))}</div><h2>${esc(h.t.slice(i+3))}</h2>`:`<h2>${esc(h.t)}</h2>`})()}<div class="pomos" aria-label="${pom} pomodoros">${"<span></span>".repeat(pom)}</div><details><summary>Programme et pomodoros</summary><div class="desc">${esc(h.x)}</div></details><div class="acts" style="margin-top:10px"><button class="btn main" data-ck="${h.id}">J’ai fait cette séance · +${Math.round(h.h*40)} XP</button>${["env","sante","urba","fisca","coll","methodo"].includes(h.m)?`<a class="btn ghost" href="#cartes" data-goto="${h.m}" style="text-decoration:none;text-align:center">Cartes de la matière</a>`:""}</div></div>`}
+ if(h){hero=`${dl&&h.m===dl.m&&h.d<=dl.d?`<div class="note" style="margin:0 0 -6px"><b>Préparation du ${esc(dl.t.replace("DST de ","DST de "))}</b> · ${fmtD(dl.d)} à ${dl.h}</div>`:""}<div class="card hero"><div class="when">${h.d===t?"Aujourd’hui":"Prochaine séance · "+fmtD(h.d)}</div><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:6px"><div class="bigtime">${h.s}<span class="mute" style="font-size:.5em"> → ${h.e}</span></div><span class="tag" style="background:${MATCOL(h.m)}">${esc(MAT[h.m])}</span></div>${(()=>{const i=h.t.indexOf(" : ");return i>0?`<div class="when" style="margin-top:10px">${esc(h.t.slice(0,i))}</div><h2>${esc(h.t.slice(i+3))}</h2>`:`<h2>${esc(h.t)}</h2>`})()}<div class="pomos" aria-label="${pom} pomodoros">${"<span></span>".repeat(pom)}</div><details><summary>Programme et pomodoros</summary><div class="desc">${esc(h.x)}</div></details><div class="acts" style="margin-top:10px"><button class="btn main" data-ck="${h.id}">J’ai fait cette séance · +${Math.round(h.h*40)} XP</button>${["env","sante","urba","fisca","coll","methodo"].includes(h.m)?`<a class="btn ghost" href="#cartes" data-goto="${h.m}" style="text-decoration:none;text-align:center">Cartes de la matière</a>`:""}${isPast(h)?"":`<button type="button" class="btn ghost" data-swopen="${h.id}">Échanger</button>`}</div></div>`}
  else hero=`<div class="card hero"><h2>Toutes les séances prévues sont cochées.</h2><p class="mute">Bravo. Les cartes et les quiz restent là pour entretenir ce que tu sais.</p></div>`;
  const other=todays.filter(s=>!h||s.id!==h.id);
  const per=Object.keys(MAT).map(m=>{const l=SESS.filter(s=>s.m===m&&!s.b);const tot=l.reduce((a,s)=>a+s.h,0),dn=l.filter(s=>isDone(s.id)).reduce((a,s)=>a+s.h,0);return `<div class="bar"><span>${esc(MAT[m])}</span><span class="n">${String(dn).replace(".",",")} / ${String(tot).replace(".",",")} h</span><div class="tr"><i style="width:${tot?dn/tot*100:0}%;background:${MATCOL(m)}"></i></div></div>`}).join("");
@@ -395,7 +485,7 @@ function vPlanning(){
  const lst=Object.keys(weeks).sort().map(k=>`<div class="week">Semaine du ${fmtD(k)}</div><div class="list">${weeks[k].map(sessRow).join("")}</div>`).join("");
  return `<div class="grid two"><div><div class="card"><div class="monthnav"><button class="btn ghost" data-mo="-1" ${calM==="2026-12"?"disabled":""} aria-label="Mois précédent">‹</button><h2>${MOISL[m-1]} ${y}</h2><button class="btn ghost" data-mo="1" ${calM==="2027-01"?"disabled":""} aria-label="Mois suivant">›</button></div><div class="cal">${cells}</div><div style="margin-top:12px">${legend}</div><p class="small mute" style="margin:8px 0 0">Touche un jour pour voir ses séances. Un point cerclé de vert = séance faite. Sur un jour de partiel, le petit chiffre en couleur à côté de la date = coefficient de la matière.</p></div>
  ${selDay?`<div class="card" style="margin-top:14px"><h3>${fmtD(selDay)}</h3>${selEx}<div class="list" style="margin-top:10px">${sel.length?sel.map(sessRow).join(""):`<p class="mute">Pas de séance prévue ce jour-là. Repos bien mérité.</p>`}</div></div>`:""}</div>
- <div><h2>Toutes les séances</h2><p class="small mute" style="margin:4px 0 0">${NS} séances, ${String(TH).replace(".",",")} h, du 10 déc. au 17 janv. Jusqu’au DST du 17 déc., tous les créneaux sont en droit de l’environnement ; les autres matières reprennent ensuite. Chaque matière se termine avant son examen.</p>${lst}</div></div>`;
+ <div><h2>Toutes les séances</h2><p class="small mute" style="margin:4px 0 0">${NS} séances, ${String(TH).replace(".",",")} h, du 10 déc. au 17 janv. Jusqu’au DST du 17 déc., tous les créneaux sont en droit de l’environnement ; les autres matières reprennent ensuite. Chaque matière se termine avant son examen.</p>${(()=>{const l=lastSwap();return l?`<div class="note" style="margin-top:12px">Dernier échange : ${esc(MAT[l.a.m])} (${slotTxt(l.a)}) et ${esc(MAT[l.b.m])} (${slotTxt(l.b)}).<br><button type="button" class="swb" data-swundo="1">Annuler cet échange</button></div>`:""})()}${lst}</div></div>`;
 }
 
 let fcM=null,fcQ=[],fcI=0,fcShow=false,fcSess=0;
@@ -473,6 +563,9 @@ window.addEventListener("hashchange",()=>render(true));
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
  if(d.ck){toggle(d.ck);return}
+ if(d.swopen){openSwap(d.swopen);return}
+ if(d.sw){doSwap(d.sw,d.with);return}
+ if(d.swundo){undoSwap();return}
  if(d.goto){fcM=d.goto;startCards(fcM)}
  if(d.day!==undefined){selDay=selDay===d.day?null:d.day;render(false);return}
  if(d.mo){const [y,m]=calM.split("-").map(Number);const n=new Date(y,m-1+Number(d.mo),1);calM=`${n.getFullYear()}-${pad(n.getMonth()+1)}`;render(false);return}
@@ -490,7 +583,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.dataset)return;if(
 document.addEventListener("submit",e=>{if(e.target.id!=="addc")return;e.preventDefault();const f=new FormData(e.target);const q=String(f.get("q")||"").trim(),a=String(f.get("a")||"").trim();if(!q||!a)return;S.cu["u"+Date.now()]={m:f.get("m"),q,a,t:Date.now()};save();toast("Carte ajoutée à ta pile");fcQ=[];render(false)});
 document.addEventListener("keydown",e=>{if(cur()==="cartes"&&fcQ[fcI]&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key===" "&&!fcShow){e.preventDefault();fcShow=true;render(false)}else if(fcShow&&e.key==="ArrowRight")answerCard(true);else if(fcShow&&e.key==="ArrowLeft")answerCard(false)}});
 if(today()>="2027-01-01")calM="2027-01";
-render(false);initSync();
+replan();render(false);initSync();
 }
 </script>
 </body>
