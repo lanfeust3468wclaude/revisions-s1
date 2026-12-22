@@ -2,6 +2,22 @@
 
 Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 11 déc., du 10 déc. 2026 au 17 janv. 2027, heure de Paris).
 
+> **Mise à jour du 22 déc. 2026 (14h) : économie le 17 janv., collectivités le 29 déc.** (proposition de Jules-Etienne, acceptée par Fabien). Ce tableau remplace les lignes correspondantes des mises à jour plus bas.
+>
+> | Créneau | Avant | Maintenant |
+> |---|---|---|
+> | sam. 26 déc. | collectivités 10h-13h | collectivités **10h-14h**, p. 20-33 (1 h prise sur le déjeuner) |
+> | lun. 28 déc. | collectivités 14h-15h | collectivités **13h-15h**, p. 33-37 (1 h prise sur le déjeuner) |
+> | mar. 29 déc., 9h-12h | économie : lecture | **collectivités p. 37-44** (fin de la 1re partie) |
+> | mer. 30 déc., 14h-15h | rappel d'économie | **collectivités : rappel actif de l'acte 1** |
+> | jeu. 31 déc., 13h-15h | collectivités p. 37-42 | collectivités : rappel actif de l'acte 2 + un plan |
+> | sam. 9 janv., 9h-12h + 13h-14h | collectivités p. 42-55 | collectivités p. 45-55 |
+> | jeu. 14 janv., 9h-12h | économie : consolidation | économie : **lecture + fiche** |
+> | sam. 16 janv., 14h-17h | économie : consolidation + repasse | économie : rappel actif + consolidation |
+> | dim. 17 janv., 14h-17h | méthodo / tampon | **économie : repasse finale + examen blanc** |
+>
+> Heures : collectivités 34 (au lieu de 28), économie 9 (au lieu de 10), méthodo 3 (au lieu de 6). Total : 151 h, 59 séances. Le .ics n'est pas modifié.
+
 > **Mise à jour du 22 déc. 2026 (13h) : 6 h de plus en collectivités territoriales**, sans contenu supplémentaire (demande de Jules-Etienne).
 >
 > | Date | Collectivités | Programme |
@@ -105,8 +121,8 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 > | Géographie env. (oral) | jeu. 7 janv., 14h20 | 7 janv. matin (repasse + oral blanc) |
 > | Collectivités (écrit 1 h) | mar. 12 janv., 16h-17h | 12 janv., 12h30-14h30 (repasse, après l'oral d'urba) |
 > | Urbanisme (oral) | mar. 12 janv., 10h40 (heure confirmée le 21 déc.) | 10 janv. après-midi (+ 8 janv. matin) |
-> | Santé (oral) | lun. 18 janv. (heure à confirmer) | 17 janv. (matin + tampon) |
-> | Économie env. (écrit 1 h, questions de cours) | mar. 19 janv., 9h-10h | 16 janv. après-midi (+ 14 janv. matin) |
+> | Santé (oral) | lun. 18 janv. (heure à confirmer) | 17 janv. matin |
+> | Économie env. (écrit 1 h, questions de cours) | mar. 19 janv., 9h-10h | 17 janv. après-midi (+ 14 janv. matin et 16 janv. après-midi) |
 >
 > Heures : env 32, fisca 27, santé 24, collectivités 22, urba 16, éco 10, géo 9, méthodo 8 (148 h, 56 séances). Les 7 matins libres des semaines d'examens (7, 8, 11, 12, 13, 14 et 15 janv.) ont reçu une séance de 3 h.
 
@@ -131,7 +147,7 @@ Fichier à importer : `planning-revisions-S1.ics` (56 séances, 148 h depuis le 
 ## Les trois phases
 1. **10 au 24 déc. : 1re lecture** de tout, en alternant les matières. Fiscalité dès le 11 déc., collectivités, éco et géo à partir du 19 déc. Des rappels d'1 h l'après-midi reprennent la matière vue un ou deux jours plus tôt.
 2. **26 déc. au 4 janv. : fin de 1re lecture et consolidation**, avec un commentaire d'arrêt chronométré le 2 janv. Pas de dissertation ni de cas pratique : la méthodo porte uniquement sur le commentaire d'arrêt.
-3. **Janvier : fin des collectivités et repasses finales** (collectivités du 9 au 12 janv., santé du 13 au 17 janv.), et un créneau tampon le 17 janv. après-midi.
+3. **Janvier : fin des collectivités et repasses finales** (collectivités du 9 au 12 janv., santé du 13 au 17 janv.), et l'économie les 14, 16 et 17 janv.
 
 ## Ce qui manque
 - Les créneaux du 18 au 21 janv. : en attente, selon les dates d'examens. Le planning s'arrête au 17 janv.
